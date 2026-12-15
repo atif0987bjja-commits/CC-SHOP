@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DARKWEB PORTAL - PREMIUM MULTI-ACCESS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --bg-card: #0d1424;
+      --blue-primary: #007bff;
+      --blue-glow: #00c6ff;
+      --red-primary: #e11d48;
+      --red-glow: #ff2a5f;
+      --cyan-bal: #00f2fe;
+      --text-main: #ffffff;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Rajdhani', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #0f1b38 0%, #070b14 55%, #05080f 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    /* ==================== 1. AUTO SECURITY CHECKING OVERLAY ==================== */
+    #securityGate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #0d172a 0%, #05080f 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    #securityGate.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .sec-shield-wrap {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sec-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      border-top-color: var(--blue-glow);
+      border-right-color: var(--red-glow);
+      animation: spinRing 0.9s linear infinite;
+    }
+
+    @keyframes spinRing {
+      to { transform: rotate(360deg); }
+    }
+
+    .sec-shield-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(0, 123, 255, 0.14);
+      border: 1px solid rgba(0, 198, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue-glow);
+      box-shadow: 0 0 20px rgba(0, 198, 255, 0.35);
+    }
+
+    .sec-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .sec-sub {
+      font-size: 0.88rem;
+      color: #94a3b8;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .sec-bar-bg {
+      width: 100%;
+      max-width: 290px;
+      height: 6px;
+      background: #111827;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 14px;
+    }
+
+    .sec-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue-primary), var(--blue-glow), var(--red-primary));
+      border-radius: 10px;
+      animation: fillProgress 1.7s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    }
+
+    @keyframes fillProgress {
+      0% { width: 0%; }
+      45% { width: 62%; }
+      85% { width: 92%; }
+      100% { width: 100%; }
+    }
+
+    .sec-status-text {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 1.2px;
+      color: var(--cyan-bal);
+    }
+
+    .sec-ray {
+      margin-top: 28px;
+      font-size: 0.72rem;
+      color: #475569;
+      letter-spacing: 1px;
+    }
+
+    /* ==================== 2. MAIN PORTAL LAYOUT ==================== */
+    .app-container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 12px 14px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 10px 0 14px;
+    }
+
+    .logo-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--blue-primary), var(--red-primary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 16px rgba(0, 123, 255, 0.55);
+    }
+
+    .logo-box svg {
+      width: 24px;
+      height: 24px;
+      fill: #fff;
+    }
+
+    .brand-title h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    .brand-title p {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      color: var(--blue-glow);
+      text-transform: uppercase;
+    }
+
+    /* Top 3 Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 11px 6px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .tab-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .tab-btn span {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(180deg, rgba(0, 123, 255, 0.22), rgba(225, 29, 72, 0.22));
+      border: 1.5px solid var(--blue-glow);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(0, 198, 255, 0.35), inset 0 0 10px rgba(225, 29, 72, 0.2);
+    }
+
+    .tab-btn.active svg {
+      stroke: var(--red-glow);
+    }
+
+    /* Section Headings */
+    .section-header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .section-header h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--blue-glow), #ffffff, var(--red-glow));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .section-header p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Promo Banner */
+    .promo-banner {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 198, 255, 0.35);
+      background: linear-gradient(135deg, #0b1936 0%, #1e1035 50%, #2d0d22 100%);
+      padding: 16px;
+      margin-bottom: 18px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+    }
+
+    .promo-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: rgba(0, 198, 255, 0.15);
+      color: var(--blue-glow);
+      border: 1px solid rgba(0, 198, 255, 0.4);
+      margin-bottom: 10px;
+    }
+
+    .promo-visual {
+      width: 175px;
+      height: 92px;
+      margin: 0 auto 10px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1d4ed8, #e11d48);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 22px rgba(0, 123, 255, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .promo-visual span {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .promo-visual small {
+      font-size: 0.68rem;
+      color: #e2e8f0;
+      letter-spacing: 1px;
+    }
+
+    .promo-footer-text {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+
+    /* Filter Pills */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      padding: 8px 15px;
+      border-radius: 25px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #11192c;
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .pill.active {
+      background: linear-gradient(90deg, var(--blue-primary), var(--red-primary));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 0 15px rgba(0, 123, 255, 0.5);
+    }
+
+    /* CC Shop Outer Card & American Express Light-Tinted Card Styles */
+    .shop-card-wrapper {
+      background: #0b1120;
+      border: 1px solid rgba(0, 198, 255, 0.18);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .credit-card-face {
+      border-radius: 15px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 6px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    .amex-platinum {
+      background: linear-gradient(135deg, #2a3b5c 0%, #3b527a 45%, #1f2d47 100%);
+    }
+
+    .amex-sapphire {
+      background: linear-gradient(135deg, #163a6b 0%, #2563eb 55%, #172554 100%);
+    }
+
+    .amex-crimson {
+      background: linear-gradient(135deg, #4c1d3d 0%, #9f1239 50%, #2a1226 100%);
+    }
+
+    .amex-silver {
+      background: linear-gradient(135deg, #334155 0%, #475569 50%, #1e293b 100%);
+    }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .card-tier {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: rgba(255, 255, 255, 0.85);
+      text-transform: uppercase;
+    }
+
+    .contactless-icon {
+      width: 18px;
+      height: 18px;
+      stroke: rgba(255, 255, 255, 0.8);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .card-number {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      color: #ffffff;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+      margin-bottom: 6px;
+    }
+
+    .card-holder {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: #e2e8f0;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .card-bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-valid {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      letter-spacing: 1px;
+    }
+
+    .card-network-text {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #7dd3fc;
+      text-shadow: 0 0 10px rgba(125, 211, 252, 0.4);
+    }
+
+    .card-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+
+    .network-pill {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(0, 123, 255, 0.18);
+      color: #60a5fa;
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      text-transform: uppercase;
+    }
+
+    .balance-text {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--cyan-bal);
+      letter-spacing: 0.5px;
+    }
+
+    .buy-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--blue-primary) 0%, var(--red-primary) 100%);
+      color: #fff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(225, 29, 72, 0.35);
+      transition: transform 0.15s;
+    }
+
+    .buy-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Tab Visibility */
+    .tab-section {
+      display: none;
+    }
+
+    .tab-section.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* FF UNBAN SECTION */
+    .unban-box {
+      background: #0b1120;
+      border: 1px solid rgba(0, 198, 255, 0.28);
+      border-radius: 18px;
+      padding: 20px 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .step-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--red-glow);
+      letter-spacing: 1.5px;
+      margin-bottom: 4px;
+    }
+
+    .step-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .step-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(0, 123, 255, 0.18);
+      border: 1px solid rgba(0, 198, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue-glow);
+    }
+
+    .field-label {
+      display: block;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      margin-top: 14px;
+    }
+
+    .dark-input, .dark-select {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: #060911;
+      border: 1px solid rgba(0, 198, 255, 0.25);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .dark-input:focus, .dark-select:focus {
+      border-color: var(--blue-glow);
+      box-shadow: 0 0 12px rgba(0, 198, 255, 0.25);
+    }
+
+    .reason-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .reason-btn {
+      padding: 12px 8px;
+      border-radius: 10px;
+      background: #060911;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reason-btn.selected {
+      border-color: var(--blue-glow);
+      background: rgba(0, 123, 255, 0.2);
+      color: #fff;
+    }
+
+    /* PANEL STORE SECTION */
+    .panel-card {
+      background: #0b1120;
+      border: 1px solid rgba(0, 198, 255, 0.22);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .panel-preview {
+      height: 165px;
+      background: linear-gradient(135deg, #0d2149 0%, #1e1b4b 50%, #3b0d26 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid rgba(0, 198, 255, 0.25);
+    }
+
+    .panel-preview-badge {
+      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid var(--blue-glow);
+      color: var(--blue-glow);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+
+    .panel-preview h4 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.05rem;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+
+    .panel-body {
+      padding: 16px;
+    }
+
+    .panel-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #38bdf8;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 16px;
+    }
+
+    .feature-list li {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      padding: 4px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feature-list li::before {
+      content: '✔';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      background: var(--blue-primary);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 900;
+    }
+
+    .plan-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #060a14;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+    }
+
+    .plan-duration {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+
+    .plan-price {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--cyan-bal);
+    }
+
+    .plan-buy-sm {
+      padding: 9px 18px;
+      border: none;
+      border-radius: 9px;
+      background: linear-gradient(90deg, var(--blue-primary), var(--red-primary));
+      color: #fff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* iOS Plan Selector Grid */
+    .ios-group-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #fff;
+      margin: 14px 0 8px;
+    }
+
+    .ios-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .ios-option {
+      background: #060a14;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .ios-option.selected {
+      border-color: var(--blue-glow);
+      background: rgba(0, 123, 255, 0.18);
+    }
+
+    .ios-option .opt-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 2px;
+    }
+
+    .ios-option .opt-price {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--cyan-bal);
+    }
+
+    /* ==================== 3. QR PAYMENT MODAL ==================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 14, 0.88);
+      backdrop-filter: blur(6px);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: #0d1528;
+      border: 1.5px solid var(--blue-glow);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 0 30px rgba(0, 123, 255, 0.45);
+    }
+
+    .modal-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.02rem;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .modal-card p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+
+    .qr-frame {
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 14px;
+      display: inline-block;
+      margin-bottom: 12px;
+      box-shadow: 0 0 20px rgba(0, 198, 255, 0.35);
+    }
+
+    .qr-frame img {
+      width: 195px;
+      height: 195px;
+      display: block;
+      object-fit: contain;
+    }
+
+    .utr-input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: #060911;
+      border: 1px solid rgba(0, 198, 255, 0.35);
+      color: #fff;
+      font-size: 0.9rem;
+      text-align: center;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .modal-close {
+      margin-top: 9px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #94a3b8;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== AUTO SECURITY CHECKING PAGE ==================== -->
+<div id="securityGate">
+  <div class="sec-shield-wrap">
+    <div class="sec-ring"></div>
+    <div class="sec-shield-icon">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <polyline points="9 12 11 14 15 10"/>
+      </svg>
+    </div>
+  </div>
+  <div class="sec-title">SECURITY CHECKING</div>
+  <div class="sec-sub">Verifying browser connection &amp; encrypted access...</div>
+  <div class="sec-bar-bg">
+    <div class="sec-bar-fill"></div>
+  </div>
+  <div class="sec-status-text" id="secStatusText">CHECKING CONNECTION...</div>
+  <div class="sec-ray">DDoS Protection • SSL 256-Bit Encrypted</div>
+</div>
+
+<!-- ==================== MAIN WEBSITE CONTENT ==================== -->
+<div class="app-container">
+  <!-- Top Brand Header -->
+  <div class="header">
+    <div class="logo-box">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zm0 7.5L4.5 6 12 2.5 19.5 6 12 9.5zm-10 3.5l10 5 10-5v2.2l-10 5-10-5V13zm0 4.5l10 5 10-5v2.2l-10 5-10-5V17.5z"/></svg>
+    </div>
+    <div class="brand-title">
+      <h1>DARKWEB PORTAL</h1>
+      <p>PREMIUM MULTI-ACCESS</p>
+    </div>
+  </div>
+
+  <!-- 3 Main Navigation Tabs -->
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('cc', this)">
+      <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <span>CC SHOP</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('unban', this)">
+      <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>FF UNBAN</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('panel', this)">
+      <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      <span>PANEL STORE</span>
+    </button>
+  </div>
+
+  <!-- ==================== TAB 1: CC SHOP ==================== -->
+  <div id="tab-cc" class="tab-section active">
+    <div class="section-header">
+      <h2>PREMIUM CC SHOP</h2>
+      <p>High Balance Cards • Starts from ₹199</p>
+    </div>
+
+    <div class="promo-banner">
+      <div class="promo-badge">CONGRATULATIONS!</div>
+      <div class="promo-visual">
+        <span>AMEX VIP PASS</span>
+        <small>WEEKLY MEMBERSHIP</small>
+      </div>
+      <div class="promo-footer-text">AMEX EDITION • INSTANT ACCESS</div>
+    </div>
+
+    <!-- Filter Pills -->
+    <div class="filter-pills">
+      <button class="pill active" onclick="filterCards('ALL', this)">ALL ITEMS</button>
+      <button class="pill" onclick="filterCards('AMEX', this)">AMERICAN EXPRESS</button>
+      <button class="pill" onclick="filterCards('AMEX GOLD', this)">AMEX GOLD</button>
+      <button class="pill" onclick="filterCards('AMEX PLATINUM', this)">AMEX PLATINUM</button>
+      <button class="pill" onclick="filterCards('REDEEM', this)">REDEEM CODES</button>
+    </div>
+
+    <!-- Cards Container -->
+    <div id="cardsContainer"></div>
+  </div>
+
+  <!-- ==================== TAB 2: FF UNBAN ==================== -->
+  <div id="tab-unban" class="tab-section">
+    <div class="section-header">
+      <h2>FREE FIRE ID UNBAN</h2>
+      <p>Get instant unban access for your ID</p>
+    </div>
+
+    <!-- Step 0: Login Key Box -->
+    <div id="unbanLoginBox" class="unban-box">
+      <div class="step-header">
+        <div>
+          <div class="step-label">SECURE ACCESS</div>
+          <div class="step-title">Login to continue</div>
+        </div>
+        <div class="step-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+      </div>
+
+      <label class="field-label">LOGIN KEY</label>
+      <input type="text" id="unbanKeyInput" class="dark-input" value="UNBAN NOW" placeholder="Enter Login Key" />
+      <button class="buy-btn" style="margin-top: 16px;" onclick="unlockUnbanForm()">LOGIN NOW</button>
+    </div>
+
+    <!-- Step 1: Account Details Box -->
+    <div id="unbanFormBox" class="unban-box" style="display: none;">
+      <div class="step-header">
+        <div>
+          <div class="step-label">STEP 1</div>
+          <div class="step-title">Account Details</div>
+        </div>
+        <div class="step-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2M15 12h2M7 16h10"/></svg>
+        </div>
+      </div>
+
+      <label class="field-label">SELECT GAME</label>
+      <select id="gameSelect" class="dark-select">
+        <option value="Free Fire">Free Fire</option>
+        <option value="BGMI">BGMI</option>
+      </select>
+
+      <label class="field-label">PLAYER UID (NUMBERS ONLY)</label>
+      <input type="number" id="playerUid" class="dark-input" placeholder="Enter numeric UID" />
+
+      <label class="field-label">REASON FOR UNBAN</label>
+      <div class="reason-grid">
+        <button type="button" class="reason-btn selected" onclick="selectReason(this)">USE HACK</button>
+        <button type="button" class="reason-btn" onclick="selectReason(this)">OPEN ID TO BAN</button>
+      </div>
+
+      <button class="buy-btn" onclick="submitUnban()">PROCEED TO PAY</button>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 3: PANEL STORE ==================== -->
+  <div id="tab-panel" class="tab-section">
+    <div class="section-header">
+      <h2>PREMIUM PANEL STORE</h2>
+      <p>Exclusive Gaming Configs &amp; Panels</p>
+    </div>
+
+    <!-- Panel 1: OB 55 UPDATE -->
+    <div class="panel-card">
+      <div class="panel-preview">
+        <div class="panel-preview-badge">LIVE CONFIG PREVIEW • 0:30</div>
+        <h4>OB 55 HEADSHOT ENGINE</h4>
+      </div>
+      <div class="panel-body">
+        <div class="panel-title">⚡ OB 55 UPDATE</div>
+        <ul class="feature-list">
+          <li>AUTO HS+ CONFIG FILE</li>
+          <li>95% Drag Headshot</li>
+          <li>Auto Aimlock Accuracy</li>
+          <li>Aimbot + Aimlock</li>
+          <li>MAIN ID SAFE</li>
+          <li>All Android Mobile Work</li>
+        </ul>
+
+        <div class="plan-row">
+          <div>
+            <div class="plan-duration">🕒 7 Days</div>
+            <div class="plan-price">₹350</div>
+          </div>
+          <button class="plan-buy-sm" onclick="openCheckout('OB 55 UPDATE (7 Days)', '₹350')">🛒 BUY</button>
+        </div>
+        <div class="plan-row">
+          <div>
+            <div class="plan-duration">🕒 15 Days</div>
+            <div class="plan-price">₹450</div>
+          </div>
+          <button class="plan-buy-sm" onclick="openCheckout('OB 55 UPDATE (15 Days)', '₹450')">🛒 BUY</button>
+        </div>
+        <div class="plan-row">
+          <div>
+            <div class="plan-duration">🕒 30 Days</div>
+            <div class="plan-price">₹650</div>
+          </div>
+          <button class="plan-buy-sm" onclick="openCheckout('OB 55 UPDATE (30 Days)', '₹650')">🛒 BUY</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 2: PREMIUM PANEL -->
+    <div class="panel-card">
+      <div class="panel-preview">
+        <div class="panel-preview-badge">VIP TRAINING DEMO • 0:22</div>
+        <h4>VIP AIMBOT + ESP SUITE</h4>
+      </div>
+      <div class="panel-body">
+        <div class="panel-title">⭐ PREMIUM PANEL</div>
+        <ul class="feature-list">
+          <li>AimBot Vip</li>
+          <li>AimSilent</li>
+          <li>Snipers Aimlock</li>
+          <li>Speed Run</li>
+          <li>Esp Player Location</li>
+          <li>MAIN ID SAFE</li>
+        </ul>
+
+        <div class="plan-row">
+          <div>
+            <div class="plan-duration">🕒 12 Days</div>
+            <div class="plan-price">₹450</div>
+          </div>
+          <button class="plan-buy-sm" onclick="openCheckout('PREMIUM PANEL (12 Days)', '₹450')">🛒 BUY</button>
+        </div>
+        <div class="plan-row">
+          <div>
+            <div class="plan-duration">🕒 1 Month</div>
+            <div class="plan-price">₹950</div>
+          </div>
+          <button class="plan-buy-sm" onclick="openCheckout('PREMIUM PANEL (1 Month)', '₹950')">🛒 BUY</button>
+        </div>
+        <div class="plan-row">
+          <div>
+            <div class="plan-duration">🕒 Permanent</div>
+            <div class="plan-price">₹1650</div>
+          </div>
+          <button class="plan-buy-sm" onclick="openCheckout('PREMIUM PANEL (Permanent)', '₹1650')">🛒 BUY</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 3: IPHONE IOS FF -->
+    <div class="panel-card">
+      <div class="panel-preview">
+        <div class="panel-preview-badge">iOS IPA CERTIFICATE</div>
+        <h4>IPHONE IOS FF PANEL</h4>
+      </div>
+      <div class="panel-body">
+        <div class="panel-title"> IPHONE IOS FF</div>
+        <p style="font-size: 0.8rem; color: #94a3b8; margin-bottom: 8px;">Select Server &amp; Plan</p>
+
+        <!-- 7 DAYS PLANS -->
+        <div class="ios-group-title">7 DAYS PLANS</div>
+        <div class="ios-grid">
+          <div class="ios-option selected" onclick="selectIosOpt(this, '7d', 'Basic India', 400)">
+            <div class="opt-name">🇮🇳 Basic India</div>
+            <div class="opt-price">₹400</div>
+          </div>
+          <div class="ios-option" onclick="selectIosOpt(this, '7d', 'PRO India', 600)">
+            <div class="opt-name">🇮🇳 PRO India</div>
+            <div class="opt-price">₹600</div>
+          </div>
+          <div class="ios-option" onclick="selectIosOpt(this, '7d', 'Basic Others', 400)">
+            <div class="opt-name">🌐 Basic Others</div>
+            <div class="opt-price">₹400</div>
+          </div>
+          <div class="ios-option" onclick="selectIosOpt(this, '7d', 'PRO Others', 600)">
+            <div class="opt-name">🌐 PRO Others</div>
+            <div class="opt-price">₹600</div>
+          </div>
+        </div>
+        <button class="buy-btn" id="btn-7d" onclick="buyIosPlan('7d')">BUY 7 DAYS (₹400)</button>
+
+        <!-- 15 DAYS PLANS -->
+        <div class="ios-group-title">15 DAYS PLANS</div>
+        <div class="ios-grid">
+          <div class="ios-option selected" onclick="selectIosOpt(this, '15d', 'Basic India', 600)">
+            <div class="opt-name">🇮🇳 Basic India</div>
+            <div class="opt-price">₹600</div>
+          </div>
+          <div class="ios-option" onclick="selectIosOpt(this, '15d', 'PRO India', 900)">
+            <div class="opt-name">🇮🇳 PRO India</div>
+            <div class="opt-price">₹900</div>
+          </div>
+          <div class="ios-option" onclick="selectIosOpt(this, '15d', 'Basic Others', 600)">
+            <div class="opt-name">🌐 Basic Others</div>
+            <div class="opt-price">₹600</div>
+          </div>
+          <div class="ios-option" onclick="selectIosOpt(this, '15d', 'PRO Others', 900)">
+            <div class="opt-name">🌐 PRO Others</div>
+            <div class="opt-price">₹900</div>
+          </div>
+        </div>
+        <button class="buy-btn" id="btn-15d" onclick="buyIosPlan('15d')">BUY 15 DAYS (₹600)</button>
+
+        <!-- 30 DAYS PLANS -->
+        <div class="ios-group-title">30 DAYS PLANS</div>
+        <div class="ios-grid">
+          <div class="ios-option selected" onclick="selectIosOpt(this, '30d', 'Basic India', 800)">
+            <div class="opt-name">🇮🇳 Basic India</div>
+            <div class="opt-price">₹800</div>
+          </div>
+          <div class="ios-option" onclick="selectIosOpt(this, '30d', 'PRO India', 1200)">
+            <div class="opt-name">🇮🇳 PRO India</div>
+            <div class="opt-price">₹1200</div>
+          </div>
+          <div class="ios-option" onclick="selectIosOpt(this, '30d', 'Basic Others', 800)">
+            <div class="opt-name">🌐 Basic Others</div>
+            <div class="opt-price">₹800</div>
+          </div>
+          <div class="ios-option" onclick="selectIosOpt(this, '30d', 'PRO Others', 1200)">
+            <div class="opt-name">🌐 PRO Others</div>
+            <div class="opt-price">₹1200</div>
+          </div>
+        </div>
+        <button class="buy-btn" id="btn-30d" onclick="buyIosPlan('30d')">BUY 30 DAYS (₹800)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== QR PAYMENT MODAL ==================== -->
+<div id="checkoutModal" class="modal-backdrop">
+  <div class="modal-card">
+    <h3 id="modalTitle">INSTANT ACCESS</h3>
+    <p id="modalDesc">Payable Amount: ₹199 • Scan QR Below</p>
+
+    <div class="qr-frame">
+      <img src="qr.png" alt="Payment QR Code" />
+    </div>
+
+    <p style="font-size: 0.78rem; color: #38bdf8; margin-bottom: 10px;">
+      Scan with PhonePe / GPay / Paytm / FamApp
+    </p>
+
+    <input type="text" id="utrInput" class="utr-input" placeholder="Enter 12-Digit UTR / Ref No. (Optional)" />
+
+    <button class="buy-btn" onclick="confirmOrder()">I HAVE PAID (SUBMIT)</button>
+    <button class="modal-close" onclick="closeModal()">CANCEL</button>
+  </div>
+</div>
+
+<script>
+  // 1. Automatic 1.8s Security Checking Sequence
+  window.addEventListener('DOMContentLoaded', () => {
+    const statusText = document.getElementById('secStatusText');
+    const gate = document.getElementById('securityGate');
+
+    setTimeout(() => {
+      statusText.innerText = 'VERIFIED! OPENING PORTAL...';
+      statusText.style.color = '#22c55e';
+    }, 1100);
+
+    setTimeout(() => {
+      gate.classList.add('hidden');
+    }, 1800);
+  });
+
+  // 2. American Express & Digital Code Inventory Data
+  const cardItems = [
+    { tier: "AMERICAN EXPRESS", number: "3752 816274 71007", holder: "SHIVAM K", valid: "05/29", badge: "AMEX", type: "AMEX", bal: "₹1,850", price: "₹199", style: "amex-platinum" },
+    { tier: "AMERICAN EXPRESS GOLD", number: "3765 957477 12164", holder: "ROHIT S", valid: "03/28", badge: "AMEX GOLD", type: "AMEX GOLD", bal: "₹2,400", price: "₹249", style: "amex-sapphire" },
+    { tier: "AMERICAN EXPRESS PLATINUM", number: "3748 042756 11552", holder: "AMAN K", valid: "06/29", badge: "AMEX PLATINUM", type: "AMEX PLATINUM", bal: "₹2,950", price: "₹299", style: "amex-silver" },
+    { tier: "DIGITAL ACCESS", number: "XXXX-XXXX-XXXX-XXXX", holder: "INSTANT VOUCHER", valid: "LIFETIME", badge: "DIGITAL CODE", type: "REDEEM", bal: "₹3,800", price: "₹399", style: "amex-crimson" },
+    { tier: "AMERICAN EXPRESS", number: "3745 093844 33421", holder: "VIVEK P", valid: "01/28", badge: "AMEX", type: "AMEX", bal: "₹5,650", price: "₹599", style: "amex-sapphire" },
+    { tier: "AMERICAN EXPRESS GOLD", number: "3746 116985 82469", holder: "DEEPAK M", valid: "09/28", badge: "AMEX GOLD", type: "AMEX GOLD", bal: "₹7,500", price: "₹799", style: "amex-platinum" },
+    { tier: "DIGITAL ACCESS", number: "XXXX-XXXX-XXXX-XXXX", holder: "PRO REDEEM KEY", valid: "LIFETIME", badge: "DIGITAL CODE", type: "REDEEM", bal: "₹11,200", price: "₹1199", style: "amex-crimson" },
+    { tier: "AMERICAN EXPRESS PLATINUM", number: "3743 227968 62890", holder: "SHIVAM K", valid: "06/30", badge: "AMEX PLATINUM", type: "AMEX PLATINUM", bal: "₹14,900", price: "₹1599", style: "amex-silver" },
+    { tier: "AMERICAN EXPRESS", number: "3742 396258 52253", holder: "ROHIT S", valid: "04/28", badge: "AMEX", type: "AMEX", bal: "₹1,850", price: "₹199", style: "amex-platinum" },
+    { tier: "AMERICAN EXPRESS GOLD", number: "3744 615178 13138", holder: "ADITYA V", valid: "02/29", badge: "AMEX GOLD", type: "AMEX GOLD", bal: "₹7,500", price: "₹799", style: "amex-sapphire" }
+  ];
+
+  function renderCards(filter = 'ALL') {
+    const container = document.getElementById('cardsContainer');
+    container.innerHTML = '';
+
+    const filtered = filter === 'ALL' ? cardItems : cardItems.filter(c => c.type === filter);
+
+    filtered.forEach(item => {
+      const cardHTML = `
+        <div class="shop-card-wrapper">
+          <div class="credit-card-face ${item.style}">
+            <div class="card-top-row">
+              <span class="card-tier">${item.tier}</span>
+              <svg class="contactless-icon" viewBox="0 0 24 24">
+                <path d="M8.5 14.5A4 4 0 0 0 8.5 9.5M11.5 16.5A7 7 0 0 0 11.5 7.5M14.5 18.5A10 10 0 0 0 14.5 5.5"/>
+              </svg>
+            </div>
+            <div class="card-number">${item.number}</div>
+            <div class="card-holder">${item.holder}</div>
+            <div class="card-bottom-row">
+              <span class="card-valid">VALID: ${item.valid}</span>
+              <span class="card-network-text">${item.badge}</span>
+            </div>
+          </div>
+          <div class="card-meta-bar">
+            <span class="network-pill">${item.type}</span>
+            <span class="balance-text">BAL: ${item.bal}</span>
+          </div>
+          <button class="buy-btn" onclick="openCheckout('${item.tier} (${item.bal})', '${item.price}')">
+            BUY NOW | ${item.price}
+          </button>
+        </div>
+      `;
+      container.insertAdjacentHTML('beforeend', cardHTML);
+    });
+  }
+
+  function filterCards(type, btn) {
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    renderCards(type);
+  }
+
+  function switchTab(tabName, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('tab-' + tabName).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function unlockUnbanForm() {
+    const key = document.getElementById('unbanKeyInput').value.trim();
+    if (!key) {
+      alert('Please enter your Login Key!');
+      return;
+    }
+    document.getElementById('unbanLoginBox').style.display = 'none';
+    document.getElementById('unbanFormBox').style.display = 'block';
+  }
+
+  function selectReason(btn) {
+    document.querySelectorAll('.reason-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  function submitUnban() {
+    const uid = document.getElementById('playerUid').value.trim();
+    const game = document.getElementById('gameSelect').value;
+    if (!uid) {
+      alert('Please enter a valid numeric Player UID!');
+      return;
+    }
+    openCheckout(`${game} ID Unban (UID: ${uid})`, '₹299');
+  }
+
+  // iOS Panel Plan Selection
+  const iosSelected = {
+    '7d': { name: 'Basic India', price: 400 },
+    '15d': { name: 'Basic India', price: 600 },
+    '30d': { name: 'Basic India', price: 800 }
+  };
+
+  function selectIosOpt(el, group, name, price) {
+    el.parentElement.querySelectorAll('.ios-option').forEach(opt => opt.classList.remove('selected'));
+    el.classList.add('selected');
+    iosSelected[group] = { name, price };
+    const label = group === '7d' ? '7 DAYS' : group === '15d' ? '15 DAYS' : '30 DAYS';
+    document.getElementById('btn-' + group).innerText = `BUY ${label} (₹${price})`;
+  }
+
+  function buyIosPlan(group) {
+    const sel = iosSelected[group];
+    const label = group === '7d' ? '7 Days' : group === '15d' ? '15 Days' : '30 Days';
+    openCheckout(`iPhone iOS FF - ${sel.name} (${label})`, '₹' + sel.price);
+  }
+
+  // Modal Functions
+  function openCheckout(title, price) {
+    document.getElementById('modalTitle').innerText = title;
+    document.getElementById('modalDesc').innerText = `Payable Amount: ${price} • Scan QR Below`;
+    document.getElementById('utrInput').value = '';
+    document.getElementById('checkoutModal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('checkoutModal').classList.remove('open');
+  }
+
+  function confirmOrder() {
+    const utr = document.getElementById('utrInput').value.trim();
+    alert(utr ? `Payment Submitted! UTR: ${utr} is under instant verification.` : 'Payment Submitted! Verifying transaction...');
+    closeModal();
+  }
+
+  // Initialize CC Shop cards on page load
+  renderCards('ALL');
+</script>
+</body>
+</html>
